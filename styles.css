@@ -194,11 +194,11 @@ a:focus-visible {
 }
 
 .subtitle {
-  font-size: var(--font-size-xl);
+  font-size: 1.0625rem;
   color: var(--color-text-secondary);
   font-weight: 400;
   letter-spacing: -0.01em;
-  line-height: 1.4;
+  line-height: 1.6;
 }
 
 
