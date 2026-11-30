@@ -1,20 +1,31 @@
+@font-face {
+  font-family: "Salonica";
+  src: url("assets/fonts/Salonica.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* ===================================
    Variables
    =================================== */
 
 :root {
-  /* Colors */
-  --color-bg: #FAF8F5;
-  --color-text: #1a1816;
-  --color-text-secondary: #5A5A5A;
-  --color-text-tertiary: #616161;
-  --color-accent: #D0722E;
-  --color-border: #E8E5E1;
+  /* GitHub Primer colors */
+  --color-bg: #ffffff;
+  --color-text: #1f2328;
+  --color-text-secondary: #59636e;
+  --color-text-tertiary: #656d76;
+  --color-accent: #0969da;
+  --color-border: #d0d7de;
 
-  /* Accent palette */
-  --color-orange: #D0722E;
-  --color-mustard: #B8851E;
-  --color-teal: #3B8B8B;
+  /* GitHub functional accent palette */
+  --color-red: #f85149;
+  --color-orange: #db6d28;
+  --color-yellow: #d29922;
+  --color-green: #3fb950;
+  --color-blue: #58a6ff;
+  --color-purple: #bc8cff;
 
   /* Spacing */
   --space-xs: 0.5rem;
@@ -44,18 +55,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* Dark mode */
-    --color-bg: #1A1816;
-    --color-text: #f5f5f5;
-    --color-text-secondary: #B8B8B8;
-    --color-text-tertiary: #9E9E9E;
-    --color-accent: #E89060;
-    --color-border: #2F2D2B;
-
-    /* Accent palette - brightened for dark mode */
-    --color-orange: #E89060;
-    --color-mustard: #D4A747;
-    --color-teal: #5AADAD;
+    /* GitHub dark mode */
+    --color-bg: #0d1117;
+    --color-text: #f0f6fc;
+    --color-text-secondary: #9198a1;
+    --color-text-tertiary: #7d8590;
+    --color-accent: #58a6ff;
+    --color-border: #30363d;
   }
 }
 
@@ -85,6 +91,11 @@ body {
   background-color: var(--color-bg);
   font-feature-settings: 'kern' 1, 'liga' 1;
   overflow-x: hidden;
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 
@@ -223,20 +234,20 @@ a:focus-visible {
 
 .stat-card:nth-child(1)::before {
   background:
-    radial-gradient(ellipse 80% 60% at 70% 30%, var(--color-orange) 0%, transparent 50%),
-    radial-gradient(ellipse 60% 80% at 40% 70%, rgba(208, 114, 46, 0.6) 0%, transparent 50%);
+    radial-gradient(ellipse 80% 60% at 70% 30%, var(--color-red) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 80% at 40% 70%, color-mix(in srgb, var(--color-orange) 60%, transparent) 0%, transparent 50%);
 }
 
 .stat-card:nth-child(2)::before {
   background:
-    radial-gradient(ellipse 70% 90% at 50% 40%, var(--color-mustard) 0%, transparent 50%),
-    radial-gradient(ellipse 90% 70% at 60% 60%, rgba(184, 133, 30, 0.6) 0%, transparent 50%);
+    radial-gradient(ellipse 70% 90% at 50% 40%, var(--color-yellow) 0%, transparent 50%),
+    radial-gradient(ellipse 90% 70% at 60% 60%, color-mix(in srgb, var(--color-green) 60%, transparent) 0%, transparent 50%);
 }
 
 .stat-card:nth-child(3)::before {
   background:
-    radial-gradient(ellipse 85% 65% at 30% 30%, var(--color-teal) 0%, transparent 50%),
-    radial-gradient(ellipse 65% 85% at 60% 70%, rgba(59, 139, 139, 0.6) 0%, transparent 50%);
+    radial-gradient(ellipse 85% 65% at 30% 30%, var(--color-blue) 0%, transparent 50%),
+    radial-gradient(ellipse 65% 85% at 60% 70%, color-mix(in srgb, var(--color-purple) 60%, transparent) 0%, transparent 50%);
 }
 
 @media (max-width: 767px) {
@@ -290,15 +301,15 @@ a:focus-visible {
 }
 
 .stat-card:nth-child(1) .stat-number::after {
-  background: linear-gradient(to right, #F4A273 0%, #D0722E 100%);
+  background: linear-gradient(to right, var(--color-red) 0%, var(--color-orange) 100%);
 }
 
 .stat-card:nth-child(2) .stat-number::after {
-  background: linear-gradient(to right, #E8C470 0%, #B8851E 100%);
+  background: linear-gradient(to right, var(--color-yellow) 0%, var(--color-green) 100%);
 }
 
 .stat-card:nth-child(3) .stat-number::after {
-  background: linear-gradient(to right, #7EC5C5 0%, #3B8B8B 100%);
+  background: linear-gradient(to right, var(--color-blue) 0%, var(--color-purple) 100%);
 }
 
 .stat-text {
@@ -331,9 +342,12 @@ a:focus-visible {
   padding-bottom: var(--space-lg);
   border-bottom: none;
   background-image: linear-gradient(to right,
-    var(--color-orange) 0%,
-    var(--color-mustard) 50%,
-    var(--color-teal) 100%);
+    var(--color-red) 0%,
+    var(--color-orange) 25%,
+    var(--color-yellow) 40%,
+    var(--color-green) 60%,
+    var(--color-blue) 75%,
+    var(--color-purple) 100%);
   background-size: 100% 3px;
   background-position: bottom;
   background-repeat: no-repeat;
@@ -378,9 +392,8 @@ a:focus-visible {
 .position-dates {
   font-size: var(--font-size-sm);
   color: var(--color-text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 600;
+  letter-spacing: 0;
+  font-weight: 500;
   margin-top: calc(-1 * var(--space-sm));
 }
 
@@ -415,8 +428,6 @@ a:focus-visible {
   font-weight: 600;
   color: var(--color-text);
   margin: var(--space-lg) 0 var(--space-md) 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .project-list {
@@ -466,8 +477,8 @@ a:focus-visible {
    =================================== */
 
 footer {
-  margin-top: var(--space-4xl);
-  padding-top: var(--space-2xl);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
   display: flex;
   position: relative;
   z-index: 1;
@@ -480,38 +491,37 @@ footer::before {
   left: 0;
   right: 0;
   height: 600px;
-  opacity: 0.2;
+  opacity: 0.14;
   pointer-events: none;
   z-index: -1;
-  filter: blur(80px);
+  filter: blur(110px);
   background:
-    radial-gradient(ellipse 35% 100% at 15% 100%, var(--color-orange) 0%, rgba(208, 114, 46, 0.7) 20%, transparent 60%),
-    radial-gradient(ellipse 40% 100% at 50% 100%, var(--color-mustard) 0%, rgba(184, 133, 30, 0.7) 20%, transparent 60%),
-    radial-gradient(ellipse 35% 100% at 85% 100%, var(--color-teal) 0%, rgba(59, 139, 139, 0.7) 20%, transparent 60%);
+    radial-gradient(ellipse 30% 100% at 10% 100%, var(--color-red) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 100% at 26% 100%, var(--color-orange) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 100% at 42% 100%, var(--color-yellow) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 100% at 58% 100%, var(--color-green) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 100% at 74% 100%, var(--color-blue) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 100% at 90% 100%, var(--color-purple) 0%, transparent 65%);
 }
 
 .footer-quote {
-  max-width: 600px;
+  width: 100%;
   margin: 0;
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
+  justify-content: space-between;
+  gap: var(--space-xl);
 }
 
-.footer-ampersand {
-  font-size: 2.5rem;
+.footer-signature {
+  font-family: "Salonica", cursive;
+  font-size: 4rem;
   font-weight: 400;
   line-height: 1;
-  background: linear-gradient(to bottom,
-    var(--color-orange) 0%,
-    var(--color-mustard) 50%,
-    var(--color-teal) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  padding-right: var(--space-lg);
-  border-right: 2px solid var(--color-border);
+  color: var(--color-text-secondary);
   flex-shrink: 0;
+  transform: translateY(-0.25rem);
+  white-space: nowrap;
 }
 
 .footer-quote p {
@@ -531,6 +541,20 @@ footer::before {
 
 .footer-quote a:hover {
   color: var(--color-accent);
+}
+
+@media (max-width: 767px) {
+  .footer-quote {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .footer-signature {
+    align-self: flex-end;
+    font-size: 3rem;
+    transform: none;
+  }
 }
 
 
