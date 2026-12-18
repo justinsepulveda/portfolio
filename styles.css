@@ -201,6 +201,10 @@ a:focus-visible {
   line-height: 1.6;
 }
 
+.subtitle strong {
+  color: var(--color-text);
+}
+
 
 /* ===================================
    Stats
@@ -256,12 +260,16 @@ a:focus-visible {
     padding: var(--space-md) 0;
   }
 
+  .stats-grid {
+    row-gap: var(--space-sm);
+  }
+
   .intro {
     margin-bottom: var(--space-2xl);
   }
 
   .stat-card {
-    padding: var(--space-lg) 0;
+    padding: var(--space-xs) 0;
   }
 
   .stat-card::before {
@@ -273,8 +281,8 @@ a:focus-visible {
     padding-bottom: 0.25rem;
   }
 
-  .stat-text {
-    margin-top: var(--space-xs);
+  .stat-card .stat-text {
+    margin-top: 0.25rem;
   }
 }
 
@@ -518,7 +526,7 @@ footer::before {
   font-size: 4rem;
   font-weight: 400;
   line-height: 1;
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   flex-shrink: 0;
   transform: translateY(-0.25rem);
   white-space: nowrap;
